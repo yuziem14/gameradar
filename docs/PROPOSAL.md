@@ -46,27 +46,27 @@ The app is built for people who value speed and discovery over social features. 
 Mobile (360px) and desktop (1280px) variants side by side for each view. PNG exports live under `docs/wireframes/`, and the editable `.excalidraw` sources are under `docs/wireframes/src/`.
 
 ### Home
-![Home wireframe](docs/wireframes/home.png)
+![Home wireframe](wireframes/home.png)
 
 Featured games grid, category chips (RPG, FPS, Indie, Strategy), hero CTA, and wishlist badge in the header. Mobile stacks cards vertically; desktop uses a 4-column grid.
 
 ### Listing (search results and filters)
-![Listing wireframe](docs/wireframes/listing.png)
+![Listing wireframe](wireframes/listing.png)
 
 Search is the entry point. Desktop shows the filter sidebar (min Metacritic score slider, year range, genre multi-select) inline. Mobile collapses the sidebar behind a Filters button that opens as a drawer.
 
 ### Detail (metadata, trailer, My Review)
-![Detail wireframe](docs/wireframes/detail.png)
+![Detail wireframe](wireframes/detail.png)
 
 Desktop uses a two-column layout: cover and screenshots on the left, metadata on the right. The Metacritic score and **My Review** sit side by side, so the user's own data shows up right next to the public score. The trailer embeds below the fold. Mobile stacks everything in a single column with the same information density.
 
 ### Wishlist
-![Wishlist wireframe](docs/wireframes/wishlist.png)
+![Wishlist wireframe](wireframes/wishlist.png)
 
 Saved games with cover, title, Metacritic score, and a yellow My Review badge summarizing the user's status and personal score. Each card has a remove button. Desktop uses a 3-column grid with a sort selector; mobile stacks the same cards.
 
 ### My Review modal (opens over Detail or Wishlist)
-![My Review modal wireframe](docs/wireframes/review-form-modal.png)
+![My Review modal wireframe](wireframes/review-form-modal.png)
 
 The app's write path. Modal fields: status (Want to play, Playing, Finished, Dropped), personal score (slider 1 to 10), hours played, and a free text note. Submit upserts the entry into `localStorage`. On mobile the modal takes near-full-screen; on desktop it is centered at about 540px wide over a faded backdrop.
 
