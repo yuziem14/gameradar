@@ -1,4 +1,6 @@
 import { loadHeaderFooter, qs, getParam } from "./utils.mjs";
+import * as GameData from "./GameData.mjs";
+import * as GameServices from "./GameServices.mjs";
 
 function verifyEnv() {
   const rawg = import.meta.env.VITE_RAWG_KEY;
