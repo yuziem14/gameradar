@@ -1,4 +1,4 @@
-import { qs, getParam, setLocalStorage, getLocalStorage } from "./utils.mjs";
+import { loadHeaderFooter, qs, getParam } from "./utils.mjs";
 
 function verifyEnv() {
   const rawg = import.meta.env.VITE_RAWG_KEY;
@@ -10,5 +10,6 @@ function verifyEnv() {
   return ok;
 }
 
+loadHeaderFooter();
 verifyEnv();
 console.log("[page] home loaded", { app: qs("#app"), sampleParam: getParam("q") });
