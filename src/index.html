@@ -12,8 +12,26 @@
 <body>
   <header id="site-header"></header>
   <main id="app">
-    <h1>GameRadar</h1>
-    <p>Home page scaffolding is live.</p>
+    <section class="hero">
+      <h1>Discover your next game</h1>
+      <p class="hero-subtitle">Search a 500k+ catalog, watch trailers, and keep private notes on what you have played.</p>
+      <a href="/games/" class="hero-cta">Browse all &rarr;</a>
+    </section>
+
+    <section class="categories">
+      <h2>Browse by genre</h2>
+      <ul class="category-chips">
+        <li><a href="/games/?genres=role-playing-games-rpg">RPG</a></li>
+        <li><a href="/games/?genres=shooter">FPS</a></li>
+        <li><a href="/games/?genres=indie">Indie</a></li>
+        <li><a href="/games/?genres=strategy">Strategy</a></li>
+      </ul>
+    </section>
+
+    <section class="featured">
+      <h2>Featured games</h2>
+      <div id="featured-list"></div>
+    </section>
   </main>
   <footer id="site-footer"></footer>
   <script type="module" src="/js/main.js"></script>
