@@ -1,0 +1,8 @@
+@import "./variables.css";
+@import "./base.css";
+@import "./header.css";
+@import "./footer.css";
+@import "./home.css";
+@import "./page-header.css";
+@import "./game-list.css";
+@import "./game-card.css";

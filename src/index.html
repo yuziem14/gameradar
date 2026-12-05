@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameRadar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="app">
+    <section class="hero">
+      <h1>Discover your next game</h1>
+      <p class="hero-subtitle">Search a 500k+ catalog, watch trailers, and keep private notes on what you have played.</p>
+      <a href="/games/" class="hero-cta">Browse all &rarr;</a>
+    </section>
+
+    <section class="categories">
+      <h2>Browse by genre</h2>
+      <ul class="category-chips">
+        <li><a href="/games/?genres=role-playing-games-rpg">RPG</a></li>
+        <li><a href="/games/?genres=shooter">FPS</a></li>
+        <li><a href="/games/?genres=indie">Indie</a></li>
+        <li><a href="/games/?genres=strategy">Strategy</a></li>
+      </ul>
+    </section>
+
+    <section class="featured">
+      <h2>Featured games</h2>
+      <div id="featured-list"></div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
