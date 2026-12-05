@@ -1,0 +1,44 @@
+:root {
+  --color-bg: #0F1116;
+  --color-surface: #1A1D26;
+  --color-surface-2: #242834;
+  --color-accent: #22D3EE;
+  --color-accent-2: #F472B6;
+  --color-text: #E6E7EB;
+  --color-text-muted: #9CA3AF;
+  --color-success: #10B981;
+  --color-warn: #F59E0B;
+  --color-error: #EF4444;
+  --color-border: rgba(230, 231, 235, 0.08);
+  --color-border-strong: rgba(230, 231, 235, 0.16);
+
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-8: 48px;
+  --sp-10: 64px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --container-max: 1280px;
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+}
