@@ -14,26 +14,6 @@
     margin-bottom: var(--sp-5);
   }
 
-  & .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    padding: var(--sp-3) var(--sp-5);
-    background: var(--color-accent);
-    color: var(--color-bg);
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    font-size: var(--text-sm);
-    text-decoration: none;
-    transition: transform var(--transition-fast), background var(--transition-fast);
-
-    &:hover,
-    &:focus-visible {
-      transform: translateY(-1px);
-      background: color-mix(in srgb, var(--color-accent) 85%, white);
-      color: var(--color-bg);
-    }
-  }
 }
 
 .categories {

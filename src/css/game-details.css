@@ -1,0 +1,184 @@
+.game-not-found {
+  text-align: center;
+  padding: var(--sp-10) var(--sp-4);
+
+  & h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 10vw, 5rem);
+    margin: 0 0 var(--sp-3);
+    color: var(--color-accent);
+    letter-spacing: -0.03em;
+  }
+
+  & p {
+    font-size: var(--text-xl);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+}
+
+.game-details {
+  padding: var(--sp-4) 0 var(--sp-8);
+
+  & .game-details-status {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: var(--sp-8) var(--sp-4);
+    margin: 0;
+  }
+
+  & .game-details-error {
+    color: var(--color-error);
+  }
+
+  & .game-details-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-6);
+  }
+
+  & .game-details-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    & .game-details-cover-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      background: var(--color-surface-2);
+    }
+  }
+
+  & .game-details-title {
+    font-size: var(--text-2xl);
+    margin: 0 0 var(--sp-4);
+    letter-spacing: -0.02em;
+  }
+
+  & .game-details-scores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+
+    & .score-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-1);
+      padding: var(--sp-3) var(--sp-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      min-width: 140px;
+
+      & .score-label {
+        font-size: var(--text-xs);
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      & .score-value {
+        font-family: var(--font-mono);
+        font-size: var(--text-2xl);
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      &[data-score="high"] .score-value { color: var(--color-success); }
+      &[data-score="mid"] .score-value { color: var(--color-warn); }
+      &[data-score="low"] .score-value { color: var(--color-error); }
+      &.score-block-empty .score-value { color: var(--color-text-muted); }
+    }
+  }
+
+  & .game-details-actions {
+    display: flex;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--sp-5);
+  }
+
+  & .game-details-meta {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+
+    & .meta-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: var(--sp-3);
+      padding: var(--sp-2) 0;
+      border-top: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+
+      &:first-child { border-top: 0; }
+
+      & dt {
+        color: var(--color-text-muted);
+        font-weight: 500;
+      }
+
+      & dd {
+        margin: 0;
+        color: var(--color-text);
+      }
+    }
+  }
+
+  & .game-details-description {
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--color-border);
+
+    & h2 {
+      font-size: var(--text-xl);
+      margin-bottom: var(--sp-3);
+    }
+
+    & .game-details-description-body {
+      color: var(--color-text);
+      line-height: 1.7;
+      max-width: 72ch;
+
+      & p { margin: 0 0 var(--sp-3); }
+      & p:last-child { margin-bottom: 0; }
+      & a { color: var(--color-accent); }
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .game-details {
+    & .game-details-grid {
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      gap: var(--sp-6);
+      margin-bottom: var(--sp-8);
+    }
+
+    & .game-details-title {
+      font-size: var(--text-3xl);
+    }
+
+    & .game-details-meta .meta-row {
+      grid-template-columns: 140px 1fr;
+    }
+  }
+}
