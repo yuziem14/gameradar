@@ -16,88 +16,100 @@ export class ApiError extends Error {
   }
 }
 
-async function fetchJson(url, source) {
-  let res;
-  try {
-    res = await fetch(url);
-  } catch (networkErr) {
-    throw new ApiError(`${source} network error: ${networkErr.message}`, { source, url }, { cause: networkErr });
-  }
-  if (!res.ok) {
-    let body = null;
-    try { body = await res.text(); } catch {}
-    throw new ApiError(`${source} ${res.status} ${res.statusText}`, { source, status: res.status, url, body });
-  }
-  try {
-    return await res.json();
-  } catch (jsonErr) {
-    throw new ApiError(`${source} JSON parse failed`, { source, status: res.status, url }, { cause: jsonErr });
-  }
-}
-
-function rawgUrl(path, params = {}) {
-  const u = new URL(`${RAWG_BASE}${path}`);
-  u.searchParams.set("key", RAWG_KEY);
-  for (const [k, v] of Object.entries(params)) {
-    if (v !== undefined && v !== null && v !== "") {
-      u.searchParams.set(k, String(v));
+export default class GameServices {
+  async _fetchJson(url, source) {
+    let res;
+    try {
+      res = await fetch(url);
+    } catch (networkErr) {
+      throw new ApiError(
+        `${source} network error: ${networkErr.message}`,
+        { source, url },
+        { cause: networkErr }
+      );
+    }
+    if (!res.ok) {
+      let body = null;
+      try { body = await res.text(); } catch { /* ignore */ }
+      throw new ApiError(`${source} ${res.status} ${res.statusText}`, {
+        source, status: res.status, url, body
+      });
+    }
+    try {
+      return await res.json();
+    } catch (jsonErr) {
+      throw new ApiError(
+        `${source} JSON parse failed`,
+        { source, status: res.status, url },
+        { cause: jsonErr }
+      );
     }
   }
-  return u.toString();
-}
 
-export function listGames(params = {}) {
-  return fetchJson(rawgUrl("/games", params), "rawg");
-}
-
-export function getGameById(id) {
-  return fetchJson(rawgUrl(`/games/${encodeURIComponent(id)}`), "rawg");
-}
-
-export function getScreenshots(id) {
-  return fetchJson(rawgUrl(`/games/${encodeURIComponent(id)}/screenshots`), "rawg");
-}
-
-function readTrailerCache() {
-  try {
-    const raw = localStorage.getItem(TRAILER_CACHE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
+  _rawgUrl(path, params = {}) {
+    const u = new URL(`${RAWG_BASE}${path}`);
+    u.searchParams.set("key", RAWG_KEY);
+    for (const [k, v] of Object.entries(params)) {
+      if (v !== undefined && v !== null && v !== "") {
+        u.searchParams.set(k, String(v));
+      }
+    }
+    return u.toString();
   }
-}
 
-function writeTrailerCache(cache) {
-  localStorage.setItem(TRAILER_CACHE_KEY, JSON.stringify(cache));
-}
+  _readTrailerCache() {
+    try {
+      const raw = localStorage.getItem(TRAILER_CACHE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
 
-export function getCachedTrailer(gameId) {
-  if (gameId == null) return null;
-  return readTrailerCache()[gameId] ?? null;
-}
+  _writeTrailerCache(cache) {
+    localStorage.setItem(TRAILER_CACHE_KEY, JSON.stringify(cache));
+  }
 
-export function setCachedTrailer(gameId, videoId) {
-  if (gameId == null || !videoId) return;
-  const cache = readTrailerCache();
-  cache[gameId] = videoId;
-  writeTrailerCache(cache);
-}
+  listGames(params = {}) {
+    return this._fetchJson(this._rawgUrl("/games", params), "rawg");
+  }
 
-export async function searchTrailer(title, gameId) {
-  const cached = getCachedTrailer(gameId);
-  if (cached) return cached;
+  getGameById(id) {
+    return this._fetchJson(this._rawgUrl(`/games/${encodeURIComponent(id)}`), "rawg");
+  }
 
-  const u = new URL(`${YOUTUBE_BASE}/search`);
-  u.searchParams.set("key", YOUTUBE_KEY);
-  u.searchParams.set("part", "snippet");
-  u.searchParams.set("type", "video");
-  u.searchParams.set("maxResults", "1");
-  u.searchParams.set("videoEmbeddable", "true");
-  u.searchParams.set("q", `${title} official trailer`);
+  getScreenshots(id) {
+    return this._fetchJson(this._rawgUrl(`/games/${encodeURIComponent(id)}/screenshots`), "rawg");
+  }
 
-  const data = await fetchJson(u.toString(), "youtube");
-  const videoId = data?.items?.[0]?.id?.videoId ?? null;
+  getCachedTrailer(gameId) {
+    if (gameId == null) return undefined;
+    return this._readTrailerCache()[gameId];
+  }
 
-  if (videoId) setCachedTrailer(gameId, videoId);
-  return videoId;
+  setCachedTrailer(gameId, videoId) {
+    if (gameId == null) return;
+    const cache = this._readTrailerCache();
+    cache[gameId] = videoId;
+    this._writeTrailerCache(cache);
+  }
+
+  async searchTrailer(title, gameId) {
+    const cached = this.getCachedTrailer(gameId);
+    if (cached !== undefined) return cached;
+
+    const u = new URL(`${YOUTUBE_BASE}/search`);
+    u.searchParams.set("key", YOUTUBE_KEY);
+    u.searchParams.set("part", "snippet");
+    u.searchParams.set("type", "video");
+    u.searchParams.set("maxResults", "1");
+    u.searchParams.set("videoEmbeddable", "true");
+    u.searchParams.set("q", `${title} official trailer`);
+
+    const data = await this._fetchJson(u.toString(), "youtube");
+    const videoId = data?.items?.[0]?.id?.videoId ?? null;
+
+    this.setCachedTrailer(gameId, videoId);
+    return videoId;
+  }
 }

@@ -1,6 +1,8 @@
 import { loadHeaderFooter, qs, getParam } from "./utils.mjs";
-import { searchGames } from "./GameData.mjs";
+import GameData from "./GameData.mjs";
 import GameList from "./GameList.mjs";
+
+const gameData = new GameData();
 
 const GENRE_LABELS = {
   "role-playing-games-rpg": "RPG",
@@ -45,7 +47,7 @@ async function fetchPage({ q, genres, page }) {
     pageSize: PAGE_SIZE,
   };
   if (!q) filters.ordering = "-added";
-  return searchGames(q || "", filters);
+  return gameData.searchGames(q || "", filters);
 }
 
 async function init() {

@@ -1,7 +1,65 @@
 import { loadHeaderFooter, qs, getParam } from "./utils.mjs";
-import { getGame, getGameScreenshots } from "./GameData.mjs";
+import GameServices from "./GameServices.mjs";
+import GameData from "./GameData.mjs";
 import GameDetails from "./GameDetails.mjs";
 import Screenshots from "./Screenshots.mjs";
+import Trailer from "./Trailer.mjs";
+import Wishlist from "./Wishlist.mjs";
+
+const services = new GameServices();
+const gameData = new GameData(services);
+const wishlist = new Wishlist();
+
+function syncWishlistButton(mount, gameId) {
+  const btn = mount.querySelector("[data-wishlist-toggle]");
+  if (!btn) return;
+  const inList = wishlist.has(gameId);
+  if (inList) {
+    btn.textContent = "✓ In wishlist";
+    btn.classList.remove("btn-primary");
+    btn.classList.add("btn-ghost");
+    btn.dataset.action = "remove-from-wishlist";
+  } else {
+    btn.textContent = "+ Add to wishlist";
+    btn.classList.remove("btn-ghost");
+    btn.classList.add("btn-primary");
+    btn.dataset.action = "add-to-wishlist";
+  }
+}
+
+function bindWishlistButton(mount, game) {
+  mount.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-wishlist-toggle]");
+    if (!btn) return;
+    if (btn.dataset.action === "add-to-wishlist") {
+      wishlist.add(game);
+    } else {
+      wishlist.remove(game.id);
+    }
+    syncWishlistButton(mount, game.id);
+  });
+}
+
+async function mountTrailer(slot, game) {
+  const trailer = new Trailer(slot);
+  const cached = services.getCachedTrailer(game.id);
+
+  if (cached !== undefined) {
+    if (cached) trailer.setVideoId(cached);
+    else trailer.setNoTrailer();
+    return;
+  }
+
+  trailer.setLoading();
+  try {
+    const videoId = await gameData.getTrailerVideoId(game);
+    if (videoId) trailer.setVideoId(videoId);
+    else trailer.setNoTrailer();
+  } catch (err) {
+    console.warn("[detail] trailer search failed", err);
+    trailer.setError(err);
+  }
+}
 
 async function init() {
   loadHeaderFooter();
@@ -24,8 +82,8 @@ async function init() {
   details.setLoading(true);
 
   const [gameRes, shotsRes] = await Promise.allSettled([
-    getGame(id),
-    getGameScreenshots(id),
+    gameData.getGame(id),
+    gameData.getGameScreenshots(id),
   ]);
 
   if (gameRes.status === "rejected") {
@@ -38,14 +96,20 @@ async function init() {
   document.title = `${game.name} · GameRadar`;
   details.setGame(game);
 
-  const slot = mount.querySelector(".game-details-screenshots-slot");
-  if (!slot) return;
+  syncWishlistButton(mount, game.id);
+  bindWishlistButton(mount, game);
 
-  if (shotsRes.status === "fulfilled" && shotsRes.value.length > 0) {
-    new Screenshots(slot, shotsRes.value);
-  } else if (shotsRes.status === "rejected") {
-    console.warn("[detail] screenshots failed (non-blocking)", shotsRes.reason);
+  const shotsSlot = mount.querySelector(".game-details-screenshots-slot");
+  if (shotsSlot) {
+    if (shotsRes.status === "fulfilled" && shotsRes.value.length > 0) {
+      new Screenshots(shotsSlot, shotsRes.value);
+    } else if (shotsRes.status === "rejected") {
+      console.warn("[detail] screenshots failed (non-blocking)", shotsRes.reason);
+    }
   }
+
+  const trailerSlot = mount.querySelector(".game-details-trailer-slot");
+  if (trailerSlot) mountTrailer(trailerSlot, game);
 }
 
 init();

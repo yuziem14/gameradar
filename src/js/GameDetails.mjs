@@ -108,6 +108,7 @@ function template(game) {
             <button
               type="button"
               class="btn btn-primary"
+              data-wishlist-toggle
               data-action="add-to-wishlist"
               data-game-id="${escapeHtml(String(game.id))}"
             >
@@ -122,6 +123,7 @@ function template(game) {
         <h2>About</h2>
         <div class="game-details-description-body">${descriptionHtml}</div>
       </section>
+      <div class="game-details-trailer-slot"></div>
     </article>
   `;
 }
