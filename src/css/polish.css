@@ -1,0 +1,119 @@
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline-offset: 2px;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.game-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.25),
+      0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+}
+
+.wishlist-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.25),
+      0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+}
+
+.screenshot-thumb {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent 40%);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    pointer-events: none;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+  }
+}
+
+.trailer-frame {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.btn,
+.site-nav-link,
+.site-search-submit,
+.wishlist-card-remove,
+.lightbox-close,
+.lightbox-nav,
+.modal-close,
+.alert-close,
+.filters-close,
+.filters-toggle {
+  min-height: 36px;
+}
+
+@media (hover: none) {
+  .btn,
+  .site-nav-link,
+  .wishlist-card-remove,
+  .lightbox-close,
+  .lightbox-nav,
+  .modal-close {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+.wishlist-card-title,
+.game-card-title {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.game-details-title {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+@supports (height: 100dvh) {
+  .modal { height: 100dvh; }
+  .screenshot-lightbox { height: 100dvh; }
+  .filters-panel { max-height: 100dvh; }
+}
+
+@media (max-width: 479px) {
+  .site-nav .site-nav-wishlist {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -7,9 +7,11 @@ import Modal from "./Modal.mjs";
 import ReviewForm from "./ReviewForm.mjs";
 import Reviews from "./Reviews.mjs";
 import AlertMessage from "./AlertMessage.mjs";
+import { userMessage } from "./errorMessages.mjs";
 
 const services = new GameServices();
 const gameData = new GameData(services);
+const alerts = new AlertMessage();
 
 if (import.meta.env.DEV) {
   window.__gameradar = {
@@ -42,6 +44,7 @@ async function initFeatured() {
   } catch (err) {
     console.error("[home] featured games failed", err);
     list.setError(err);
+    alerts.error(userMessage(err));
   }
 }
 

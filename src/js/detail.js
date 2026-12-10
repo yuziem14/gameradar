@@ -8,6 +8,7 @@ import Wishlist from "./Wishlist.mjs";
 import ReviewForm from "./ReviewForm.mjs";
 import Reviews, { statusLabel } from "./Reviews.mjs";
 import AlertMessage from "./AlertMessage.mjs";
+import { userMessage } from "./errorMessages.mjs";
 
 const services = new GameServices();
 const gameData = new GameData(services);
@@ -113,6 +114,9 @@ async function mountTrailer(slot, game) {
   } catch (err) {
     console.warn("[detail] trailer search failed", err);
     trailer.setError(err);
+    if (err?.source === "youtube" && (err.status === 403 || err.status === 429)) {
+      alerts.warn(userMessage(err));
+    }
   }
 }
 
@@ -123,13 +127,7 @@ async function init() {
   const mount = qs("#details-mount");
 
   if (!id) {
-    mount.innerHTML = `
-      <div class="game-not-found">
-        <h1>Ooops!</h1>
-        <p>Game Not Found</p>
-      </div>
-    `;
-    setTimeout(() => window.location.replace("/"), 3000);
+    window.location.replace("/404.html");
     return;
   }
 
@@ -144,7 +142,10 @@ async function init() {
   if (gameRes.status === "rejected") {
     console.error("[detail] fetch failed", gameRes.reason);
     details.setError(gameRes.reason);
-    alerts.error("Couldn't load this game. Try again later.");
+    alerts.error(userMessage(gameRes.reason));
+    if (gameRes.reason?.status === 404) {
+      setTimeout(() => window.location.replace("/"), 3000);
+    }
     return;
   }
 

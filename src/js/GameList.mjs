@@ -139,7 +139,16 @@ export default class GameList {
     }
 
     if (this.items.length === 0) {
-      mount.innerHTML = `<div class="game-list-empty"><p>No games found.</p></div>`;
+      mount.innerHTML = `
+        <div class="game-list-empty">
+          <svg class="game-list-empty-icon" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <h3>No games match your search</h3>
+          <p>Try a different keyword or remove some filters.</p>
+        </div>
+      `;
       return;
     }
 

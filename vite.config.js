@@ -16,6 +16,7 @@ export default defineConfig({
         listing: resolve(__dirname, "src/games/index.html"),
         detail: resolve(__dirname, "src/games/detail.html"),
         wishlist: resolve(__dirname, "src/wishlist/index.html"),
+        notFound: resolve(__dirname, "src/404.html"),
       },
     },
   },

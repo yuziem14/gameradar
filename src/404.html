@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found · GameRadar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <meta name="theme-color" content="#0F1116" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="app">
+    <section class="not-found">
+      <p class="not-found-code">404</p>
+      <h1>Page not found</h1>
+      <p class="not-found-message">The page you're looking for doesn't exist. Try searching for a game or head back home.</p>
+      <form class="not-found-search" action="/games/" method="get" role="search">
+        <input type="search" name="q" placeholder="Search games..." aria-label="Search games" autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+      <div class="not-found-actions">
+        <a href="/" class="btn btn-ghost">Back to home</a>
+        <a href="/games/" class="btn btn-ghost">Browse all games</a>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/404.js"></script>
+</body>
+</html>
