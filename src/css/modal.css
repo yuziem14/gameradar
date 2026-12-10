@@ -1,0 +1,115 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+
+  & .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    animation: modal-backdrop-in var(--transition-base);
+  }
+
+  & .modal-panel {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 540px;
+    max-height: calc(100vh - 2 * var(--sp-4));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modal-panel-in var(--transition-base);
+
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  }
+
+  & .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-4) var(--sp-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  & .modal-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    margin: 0;
+    color: var(--color-text);
+    letter-spacing: -0.01em;
+  }
+
+  & .modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 0;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    border-radius: var(--radius-pill);
+    padding: 0;
+    transition: color var(--transition-fast), background var(--transition-fast);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-text);
+      background: rgba(255, 255, 255, 0.06);
+      outline: none;
+    }
+  }
+
+  & .modal-body {
+    padding: var(--sp-5);
+    overflow-y: auto;
+    color: var(--color-text);
+  }
+}
+
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 639px) {
+  .modal {
+    padding: var(--sp-2);
+
+    & .modal-panel {
+      max-width: none;
+      max-height: calc(100vh - 2 * var(--sp-2));
+      border-radius: var(--radius-md);
+    }
+
+    & .modal-header {
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    & .modal-body {
+      padding: var(--sp-4);
+    }
+  }
+}

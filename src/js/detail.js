@@ -5,10 +5,47 @@ import GameDetails from "./GameDetails.mjs";
 import Screenshots from "./Screenshots.mjs";
 import Trailer from "./Trailer.mjs";
 import Wishlist from "./Wishlist.mjs";
+import ReviewForm from "./ReviewForm.mjs";
+import Reviews, { statusLabel } from "./Reviews.mjs";
+import AlertMessage from "./AlertMessage.mjs";
 
 const services = new GameServices();
 const gameData = new GameData(services);
 const wishlist = new Wishlist();
+const reviews = new Reviews();
+const alerts = new AlertMessage();
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[c]));
+}
+
+function myReviewBlockTemplate(review) {
+  const meta = [statusLabel(review.status)];
+  if (review.hoursPlayed) meta.push(`${review.hoursPlayed}h`);
+  return `
+    <div class="my-review-block">
+      <span class="score-label">My Review</span>
+      <span class="score-value">${review.personalScore}/10</span>
+      <span class="my-review-meta">${escapeHtml(meta.join(" · "))}</span>
+    </div>
+  `;
+}
+
+function renderReviewState(mount, gameId) {
+  const review = reviews.get(gameId);
+
+  const slot = mount.querySelector(".my-review-slot");
+  if (slot) slot.innerHTML = review ? myReviewBlockTemplate(review) : "";
+
+  const btn = mount.querySelector("[data-action=open-review]");
+  if (btn) btn.textContent = review ? "✎ Edit review" : "+ My Review";
+}
 
 function syncWishlistButton(mount, gameId) {
   const btn = mount.querySelector("[data-wishlist-toggle]");
@@ -27,16 +64,34 @@ function syncWishlistButton(mount, gameId) {
   }
 }
 
-function bindWishlistButton(mount, game) {
+function openReviewForm(game) {
+  const existing = reviews.get(game.id);
+  const form = new ReviewForm(game, {
+    initialValues: existing ?? {},
+    onSubmit: (values) => {
+      reviews.upsert(game.id, values);
+      alerts.success(existing ? "Review updated" : "Review saved");
+    },
+  });
+  form.open();
+}
+
+function bindDetailActions(mount, game) {
   mount.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-wishlist-toggle]");
-    if (!btn) return;
-    if (btn.dataset.action === "add-to-wishlist") {
-      wishlist.add(game);
-    } else {
-      wishlist.remove(game.id);
+    const wishBtn = e.target.closest("[data-wishlist-toggle]");
+    if (wishBtn) {
+      if (wishBtn.dataset.action === "add-to-wishlist") {
+        wishlist.add(game);
+        alerts.success(`Added ${game.name} to your wishlist`);
+      } else {
+        wishlist.remove(game.id);
+        alerts.info(`Removed from wishlist`);
+      }
+      syncWishlistButton(mount, game.id);
+      return;
     }
-    syncWishlistButton(mount, game.id);
+    const reviewBtn = e.target.closest("[data-action=open-review]");
+    if (reviewBtn) openReviewForm(game);
   });
 }
 
@@ -89,6 +144,7 @@ async function init() {
   if (gameRes.status === "rejected") {
     console.error("[detail] fetch failed", gameRes.reason);
     details.setError(gameRes.reason);
+    alerts.error("Couldn't load this game. Try again later.");
     return;
   }
 
@@ -97,7 +153,10 @@ async function init() {
   details.setGame(game);
 
   syncWishlistButton(mount, game.id);
-  bindWishlistButton(mount, game);
+  renderReviewState(mount, game.id);
+  bindDetailActions(mount, game);
+
+  window.addEventListener("reviews:changed", () => renderReviewState(mount, game.id));
 
   const shotsSlot = mount.querySelector(".game-details-screenshots-slot");
   if (shotsSlot) {

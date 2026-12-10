@@ -3,6 +3,10 @@ import GameServices from "./GameServices.mjs";
 import GameData from "./GameData.mjs";
 import GameList from "./GameList.mjs";
 import Wishlist from "./Wishlist.mjs";
+import Modal from "./Modal.mjs";
+import ReviewForm from "./ReviewForm.mjs";
+import Reviews from "./Reviews.mjs";
+import AlertMessage from "./AlertMessage.mjs";
 
 const services = new GameServices();
 const gameData = new GameData(services);
@@ -12,6 +16,10 @@ if (import.meta.env.DEV) {
     GameServices: services,
     GameData: gameData,
     Wishlist: new Wishlist(),
+    Modal,
+    ReviewForm,
+    Reviews: new Reviews(),
+    alerts: new AlertMessage(),
   };
 }
 

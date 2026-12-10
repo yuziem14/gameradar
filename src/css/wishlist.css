@@ -111,13 +111,45 @@
     font-size: var(--text-base);
     font-weight: 600;
     margin: 0;
-    padding: var(--sp-3) var(--sp-4);
+    padding: var(--sp-3) var(--sp-4) var(--sp-2);
     color: var(--color-text);
     line-height: 1.3;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+
+  & .wishlist-card-review-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--sp-2);
+    margin: 0 var(--sp-4) var(--sp-3);
+    padding: var(--sp-1) var(--sp-3);
+    background: color-mix(in srgb, var(--color-warn) 14%, var(--color-surface));
+    border: 1px solid color-mix(in srgb, var(--color-warn) 40%, var(--color-border));
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    color: var(--color-text);
+
+    & .wishlist-card-review-label {
+      color: var(--color-warn);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      font-size: 10px;
+    }
+  }
+}
+
+@media (max-width: 479px) {
+  .wishlist-card .wishlist-card-title {
+    font-size: var(--text-sm);
+    padding: var(--sp-2) var(--sp-3) var(--sp-1);
+  }
+
+  .wishlist-card .wishlist-card-review-badge {
+    margin: 0 var(--sp-3) var(--sp-2);
   }
 }
 
