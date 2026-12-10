@@ -1,7 +1,11 @@
 import { loadHeaderFooter, qs } from "./utils.mjs";
 import Wishlist from "./Wishlist.mjs";
+import Reviews, { statusLabel } from "./Reviews.mjs";
+import AlertMessage from "./AlertMessage.mjs";
 
 const wishlist = new Wishlist();
+const reviews = new Reviews();
+const alerts = new AlertMessage();
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, (c) => ({
@@ -18,6 +22,18 @@ function scoreBand(score) {
   if (score >= 85) return "high";
   if (score >= 70) return "mid";
   return "low";
+}
+
+function reviewBadge(gameId) {
+  const review = reviews.get(gameId);
+  if (!review) return "";
+  const label = statusLabel(review.status);
+  return `
+    <div class="wishlist-card-review-badge">
+      <span class="wishlist-card-review-label">My Review</span>
+      <span>${review.personalScore}/10 · ${escapeHtml(label)}</span>
+    </div>
+  `;
 }
 
 function cardTemplate(game) {
@@ -37,12 +53,14 @@ function cardTemplate(game) {
           ${scoreHtml}
         </div>
         <h3 class="wishlist-card-title">${escapeHtml(game.name)}</h3>
+        ${reviewBadge(game.id)}
       </a>
       <button
         type="button"
         class="wishlist-card-remove"
         data-action="remove"
         data-game-id="${escapeHtml(String(game.id))}"
+        data-game-name="${escapeHtml(game.name)}"
         aria-label="Remove ${escapeHtml(game.name)} from wishlist"
       >
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -93,11 +111,14 @@ function init() {
     const btn = e.target.closest("[data-action=remove]");
     if (!btn) return;
     const gameId = btn.dataset.gameId;
+    const gameName = btn.dataset.gameName;
     wishlist.remove(gameId);
+    alerts.info(`Removed ${gameName} from wishlist`);
     render();
   });
 
   window.addEventListener("wishlist:changed", render);
+  window.addEventListener("reviews:changed", render);
 }
 
 init();

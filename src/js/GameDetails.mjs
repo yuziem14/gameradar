@@ -103,7 +103,10 @@ function template(game) {
         </div>
         <div class="game-details-info">
           <h1 class="game-details-title">${escapeHtml(game.name)}</h1>
-          <div class="game-details-scores">${renderScoreBlock(game.score)}</div>
+          <div class="game-details-scores">
+            ${renderScoreBlock(game.score)}
+            <div class="my-review-slot"></div>
+          </div>
           <div class="game-details-actions">
             <button
               type="button"
@@ -113,6 +116,13 @@ function template(game) {
               data-game-id="${escapeHtml(String(game.id))}"
             >
               + Add to wishlist
+            </button>
+            <button
+              type="button"
+              class="btn btn-ghost"
+              data-action="open-review"
+            >
+              + My Review
             </button>
           </div>
           <dl class="game-details-meta">${renderMeta(game)}</dl>

@@ -21,3 +21,11 @@
     & .page-title { font-size: var(--text-3xl); }
   }
 }
+
+@media (max-width: 479px) {
+  .page-header {
+    padding: var(--sp-4) 0 var(--sp-3);
+
+    & .page-title { font-size: var(--text-xl); }
+  }
+}

@@ -68,3 +68,17 @@
     & .hero-subtitle { font-size: var(--text-xl); }
   }
 }
+
+@media (max-width: 479px) {
+  .hero {
+    padding: var(--sp-6) 0 var(--sp-5);
+
+    & h1 { font-size: 2rem; }
+    & .hero-subtitle { font-size: var(--text-base); }
+  }
+
+  .categories .category-chips a {
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--text-xs);
+  }
+}
