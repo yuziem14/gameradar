@@ -1,11 +1,18 @@
 import { loadHeaderFooter, qs } from "./utils.mjs";
-import { getFeaturedGames } from "./GameData.mjs";
+import GameServices from "./GameServices.mjs";
+import GameData from "./GameData.mjs";
 import GameList from "./GameList.mjs";
-import * as GameData from "./GameData.mjs";
-import * as GameServices from "./GameServices.mjs";
+import Wishlist from "./Wishlist.mjs";
+
+const services = new GameServices();
+const gameData = new GameData(services);
 
 if (import.meta.env.DEV) {
-  window.__gameradar = { GameData, GameServices };
+  window.__gameradar = {
+    GameServices: services,
+    GameData: gameData,
+    Wishlist: new Wishlist(),
+  };
 }
 
 function verifyEnv() {
@@ -22,7 +29,7 @@ async function initFeatured() {
   const list = new GameList(mount);
   list.setLoading(true);
   try {
-    const games = await getFeaturedGames({ pageSize: 12 });
+    const games = await gameData.getFeaturedGames({ pageSize: 12 });
     list.setItems(games);
   } catch (err) {
     console.error("[home] featured games failed", err);

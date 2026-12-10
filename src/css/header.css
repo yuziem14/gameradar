@@ -119,6 +119,8 @@
         border-radius: var(--radius-pill);
         font-size: var(--text-xs);
         font-weight: 700;
+
+        &:empty { display: none; }
       }
     }
   }

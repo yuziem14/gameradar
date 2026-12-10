@@ -1,4 +1,4 @@
-import { listGames, getGameById, getScreenshots, searchTrailer } from "./GameServices.mjs";
+import GameServices from "./GameServices.mjs";
 
 function normalizeGame(raw) {
   return {
@@ -44,40 +44,46 @@ function buildSearchParams(filters) {
   return params;
 }
 
-export async function searchGames(term, filters = {}) {
-  const params = buildSearchParams(filters);
-  if (term) params.search = term;
-  const data = await listGames(params);
-  return {
-    count: data.count ?? 0,
-    next: data.next ?? null,
-    previous: data.previous ?? null,
-    results: (data.results ?? []).map(normalizeGame),
-  };
-}
+export default class GameData {
+  constructor(services = new GameServices()) {
+    this.services = services;
+  }
 
-export async function getGame(id) {
-  const raw = await getGameById(id);
-  return normalizeGameDetail(raw);
-}
+  async searchGames(term, filters = {}) {
+    const params = buildSearchParams(filters);
+    if (term) params.search = term;
+    const data = await this.services.listGames(params);
+    return {
+      count: data.count ?? 0,
+      next: data.next ?? null,
+      previous: data.previous ?? null,
+      results: (data.results ?? []).map(normalizeGame),
+    };
+  }
 
-export async function getFeaturedGames({ pageSize = 12 } = {}) {
-  const now = new Date();
-  const fromYear = now.getFullYear() - 1;
-  const data = await listGames({
-    dates: `${fromYear}-01-01,${now.toISOString().slice(0, 10)}`,
-    ordering: "-added",
-    page_size: pageSize,
-  });
-  return (data.results ?? []).map(normalizeGame);
-}
+  async getGame(id) {
+    const raw = await this.services.getGameById(id);
+    return normalizeGameDetail(raw);
+  }
 
-export async function getGameScreenshots(id) {
-  const data = await getScreenshots(id);
-  return (data.results ?? []).map((s) => ({ id: s.id, url: s.image, width: s.width, height: s.height }));
-}
+  async getFeaturedGames({ pageSize = 12 } = {}) {
+    const now = new Date();
+    const fromYear = now.getFullYear() - 1;
+    const data = await this.services.listGames({
+      dates: `${fromYear}-01-01,${now.toISOString().slice(0, 10)}`,
+      ordering: "-added",
+      page_size: pageSize,
+    });
+    return (data.results ?? []).map(normalizeGame);
+  }
 
-export async function getTrailerVideoId(game) {
-  if (!game?.id || !game?.name) return null;
-  return searchTrailer(game.name, game.id);
+  async getGameScreenshots(id) {
+    const data = await this.services.getScreenshots(id);
+    return (data.results ?? []).map((s) => ({ id: s.id, url: s.image, width: s.width, height: s.height }));
+  }
+
+  async getTrailerVideoId(game) {
+    if (!game?.id || !game?.name) return null;
+    return this.services.searchTrailer(game.name, game.id);
+  }
 }

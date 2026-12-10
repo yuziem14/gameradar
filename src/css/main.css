@@ -2,7 +2,13 @@
 @import "./base.css";
 @import "./header.css";
 @import "./footer.css";
+@import "./button.css";
 @import "./home.css";
 @import "./page-header.css";
 @import "./game-list.css";
 @import "./game-card.css";
+@import "./game-details.css";
+@import "./screenshots.css";
+@import "./lightbox.css";
+@import "./trailer.css";
+@import "./wishlist.css";
